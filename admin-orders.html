@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · Orders</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><style>
+/* Encore v4 admin — same tokens as the public site */
+:root{--bg:#f6f1e7;--card:#fff;--ink:#0e0e0e;--mute:#6d665a;--line:#e3dac7;--soft:#efe8d8;--acc:#ff4d1c;--lime:#d9ff3f;--pink:#ff2e93;--yel:#ffc800;--red:#e11d2e;--grn:#12a150;--inkbg:#0e0e0e;--inktx:#f6f1e7;
+--disp:'Anton','Impact','Liberation Sans Narrow',sans-serif;--sans:'Inter',Arial,sans-serif;--mono:'JetBrains Mono','DejaVu Sans Mono',monospace}
+[data-theme=dark]{--bg:#0f0e0d;--card:#1a1816;--ink:#f6f1e7;--mute:#a49c8d;--line:#2e2a25;--soft:#23201c;--inkbg:#f6f1e7;--inktx:#0e0e0e}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--sans);background:var(--bg);color:var(--ink);display:flex;min-height:100vh;font-size:14.5px;line-height:1.45}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+aside{width:244px;background:#0e0e0e;color:#f6f1e7;padding:22px 14px;position:sticky;top:0;height:100vh;flex-shrink:0;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+aside .logo{font-family:var(--disp);font-size:30px;text-transform:uppercase;padding:0 12px 18px;line-height:1}aside .logo i{color:var(--acc);font-style:normal}
+aside a{padding:11px 14px;border-radius:12px;font-weight:600;color:#b9b1a2;display:flex;gap:10px;align-items:center}aside a:hover{background:#1d1b18;color:#fff}aside a.on{background:var(--lime);color:#0e0e0e}
+aside .out{margin-top:auto;border-top:1px solid #2a2723;padding-top:14px}
+main{flex:1;padding:34px 40px 70px;min-width:0;max-width:1300px}
+h1{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:54px;line-height:1}.sub{color:var(--mute);margin:8px 0 26px;max-width:720px}
+h3{font-size:18px;margin-bottom:14px}
+.box{background:var(--card);border-radius:20px;padding:24px;margin-bottom:22px}
+.note{background:var(--lime);color:#0e0e0e;border-radius:14px;padding:13px 18px;margin-bottom:22px;font-weight:500;font-size:13.5px}.note code{background:rgba(0,0,0,.12);padding:1px 6px;border-radius:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:22px}
+.kpi{background:var(--card);border-radius:20px;padding:20px 22px}.kpi small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.kpi b{display:block;font-family:var(--disp);font-weight:400;font-size:44px;line-height:1.1;margin-top:6px}
+.kpi:nth-child(1){background:var(--lime);color:#0e0e0e}.kpi:nth-child(1) small{color:#333}
+input,select,textarea{font:inherit;width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);outline:0}input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+input[type=checkbox]{width:auto}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--mute)}label input,label select,label textarea{margin-top:5px;font-weight:400;color:var(--ink)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:end}.form .wide{grid-column:1/-1}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--inkbg);color:var(--inktx);padding:11px 20px;border-radius:999px;font-weight:700;font-size:13.5px}.btn:hover{opacity:.85}
+.btn.sm{padding:7px 14px;font-size:12.5px}.btn.danger{background:var(--red);color:#fff}.btn.ok{background:var(--grn);color:#fff}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.scroll{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;min-width:720px}.tbl th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:2px solid var(--line)}.tbl td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:6px;background:var(--soft)}.tag.ok{background:var(--lime);color:#0e0e0e}.tag.warn{background:var(--yel);color:#0e0e0e}.tag.bad{background:var(--red);color:#fff}
+.bars{display:grid;gap:10px}.brow{display:grid;grid-template-columns:200px 1fr 90px;gap:12px;align-items:center;font-size:13.5px}.brow .tr{background:var(--soft);height:16px;border-radius:8px;overflow:hidden}.brow .tr i{display:block;height:100%;background:var(--acc);border-radius:8px}
+.ev{border:1.5px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}.ev>summary{padding:16px 18px;cursor:pointer;display:flex;gap:14px;align-items:center;list-style:none;font-weight:700}.ev>summary small{color:var(--mute);font-weight:500}.ev .in{padding:6px 18px 20px;border-top:1.5px solid var(--line)}
+.trow{display:grid;grid-template-columns:1.5fr .7fr .7fr .7fr .6fr 44px;gap:8px;margin-bottom:8px;align-items:center}.trow.h{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+.gw{display:grid;grid-template-columns:1fr 1fr;gap:20px}.sw{display:flex;gap:10px;align-items:center;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:900px){body{flex-direction:column}aside{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap}aside .logo{width:100%}aside .out{margin:0;border:0;padding:0}main{padding:24px 16px}.gw,.two{grid-template-columns:1fr}.brow{grid-template-columns:110px 1fr 70px}.trow{grid-template-columns:1fr 1fr}h1{font-size:40px}}
+
+</style></head><body>
+<script>
+/* Encore v4 — shared data layer (demo: localStorage). Swap Store.get/save for real API calls when you add a backend. */
+(function () {
+  const KEY = 'encore_v6';
+  let mem = null;
+  const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const initials = n => n.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  const uid = p => p + Math.random().toString(36).slice(2, 8);
+  const giftCode = () => { const r = () => Math.random().toString(36).slice(2, 6).toUpperCase(); return `ENCORE-${r()}-${r()}`; };
+  /* image helper: photo if the file exists, otherwise a colour gradient fallback */
+  const bg = (url, c) => {
+    const u = url ? String(url).replace(/\s/g, '%20').replace(/["'()\\]/g, '') : '';
+    const g = `linear-gradient(160deg,${(c && c[0]) || '#ff5a1f'},${(c && c[1]) || '#2a0a2e'})`;
+    return `background-image:${u ? `url('${u}'),` : ''}${g};background-size:cover;background-position:center`;
+  };
+
+  /* ---- currency (rates are set by you in Admin > Site & Users) ---- */
+  const CUR = { USD: { s: '$', d: 2 }, EUR: { s: '€', d: 2 }, GBP: { s: '£', d: 2 }, CAD: { s: 'C$', d: 2 } };
+  let cur = 'USD';
+  try { const c = localStorage.getItem('encore_cur'); if (c && CUR[c]) cur = c; } catch (e) {}
+  const setCur = c => { cur = c; try { localStorage.setItem('encore_cur', c); } catch (e) {} };
+  const rate = () => ((get().settings.rates || {})[cur]) || 1;
+  const fmt = (v, c) => {
+    const x = CUR[c]; if (x.d === 0) return x.s + Math.round(v).toLocaleString();
+    return x.s + (Number.isInteger(+v.toFixed(2)) ? Math.round(v).toLocaleString() : v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  };
+  const money = usd => fmt(Number(usd) * rate(), cur);
+  const moneyUSD = usd => fmt(Number(usd), 'USD');
+
+
+  /* ---- demo auth (browser-only). Replace with a real backend before taking real customers. ---- */
+  const hash = s => { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0, c; i < s.length; i++) { c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); };
+  const STAFF = ['Owner', 'Manager', 'Support'];
+  const Auth = {
+    hash, STAFF,
+    session() { try { return JSON.parse(localStorage.getItem('encore_session')) || null; } catch (e) { return null; } },
+    isStaff() { const s = Auth.session(); return !!s && STAFF.includes(s.role); },
+    login(email, pass) {
+      const d = get(), e = String(email).trim().toLowerCase(), h = hash(pass);
+      const u = d.users.find(x => x.email.toLowerCase() === e && x.pass === h) || (d.fans || []).find(x => x.email.toLowerCase() === e && x.pass === h);
+      if (!u) return null;
+      const s = { id: u.id, name: u.name, email: u.email, role: u.role || 'Fan' };
+      try { localStorage.setItem('encore_session', JSON.stringify(s)); } catch (x) {}
+      return s;
+    },
+    signup(name, email, pass) {
+      const d = get(), e = String(email).trim().toLowerCase(); d.fans = d.fans || [];
+      if (d.fans.some(x => x.email.toLowerCase() === e) || d.users.some(x => x.email.toLowerCase() === e)) return { error: 'An account with that email already exists.' };
+      d.fans.push({ id: uid('f'), name: name.trim(), email: e, pass: hash(pass), joined: new Date().toISOString().slice(0, 10) }); save(d);
+      return { ok: Auth.login(e, pass) };
+    },
+    logout() { try { localStorage.removeItem('encore_session'); } catch (e) {} },
+    guard() { if (!Auth.isStaff()) location.replace('login.html?admin=1&next=' + encodeURIComponent(location.pathname.split('/').pop() || 'admin-dashboard.html')); }
+  };
+
+  function seed() {
+    const mk = (id, name, genre, c, bio) => ({ id, name, genre, c, bio, image: 'img/' + slug(name) + '.jpg' });
+    const celebs = [
+      mk('c1', 'Nova Reyes', 'Pop', ['#ff2e93', '#14072e'], 'Stadium-scale pop star with a decade of chart-toppers and a reputation for spectacular live shows.'),
+      mk('c2', 'Jaxon Blaze', 'Hip-Hop', ['#ff5a1f', '#2a0a2e'], 'Chart-topping hip-hop headliner with sold-out arena tours across North America.'),
+      mk('c3', 'The Midnight Union', 'Rock', ['#e11d2e', '#2a0408'], 'Five-piece rock band known for explosive, sweat-soaked live sets.'),
+      mk('c4', 'Sienna Voss', 'R&B', ['#5b2cff', '#12062e'], 'Velvet-voiced R&B singer-songwriter with a devoted global fanbase.'),
+      mk('c5', 'Dre Valentino', 'Comedy', ['#c8431f', '#2b1409'], 'Stand-up comedian filling arenas on his world tour.'),
+      mk('c6', 'Lumen', 'Electronic', ['#2a5bff', '#06143a'], 'Festival-closing DJ and producer with immersive light-and-sound shows.')
+    ];
+    const TT = {
+      early: { name: 'Early Bird', zone: 'ga', admits: 1, desc: 'Limited launch price. Standing floor access.' },
+      ga: { name: 'General Admission', zone: 'ga', admits: 1, desc: 'Standing floor access. Doors open 2 hours before showtime.' },
+      vip: { name: 'VIP', zone: 'vip', admits: 1, desc: 'Premium viewing zone, fast-lane entry and a welcome drink.' },
+      mg: { name: 'VIP + Meet & Greet', zone: 'mg', admits: 1, desc: 'VIP plus a photo with the artist, signed poster and early entry.' },
+      t4: { name: 'Table for 4', zone: 'table', admits: 4, desc: 'Reserved table for four with bottle service.' },
+      t8: { name: 'Table for 8', zone: 'table', admits: 8, desc: 'Reserved table for eight with bottle service and a host.' },
+      spon: { name: 'Sponsorship', zone: 'sponsor', admits: 10, desc: 'Brand package: logo on screens, 10 entries and a premium table.' }
+    };
+    const tr = (k, price, qty, sold, extra = {}) => Object.assign({ key: k }, TT[k], { price, qty, sold }, extra);
+    const lineup = (doors, show, support, end) => [[doors, 'Doors open'], [support[0], support[1]], [show, 'Headline set'], [end, 'Curtain call']];
+    const E = (id, celebId, title, city, venue, date, tiers, extra = {}) => Object.assign({
+      id, celebId, title, city, venue, date, time: '8:00 PM', doors: '6:00 PM', age: 'All ages', status: 'on_sale',
+      featured: false, promoted: false, isNew: false, image: '', overlay: true,
+      desc: 'An unforgettable night of live performance. Expect the full production — lights, visuals and a set built around the hits fans have waited years to hear live.',
+      tiers, lineup: lineup('6:00 PM', '8:00 PM', ['7:00 PM', 'Opening set'], '10:30 PM')
+    }, extra);
+    const events = [
+      E('e1', 'c1', 'Neon Hearts World Tour', 'Los Angeles', 'Starlight Arena', '2027-02-14', [tr('early', 45, 300, 296, { was: 60 }), tr('ga', 60, 800, 520), tr('vip', 180, 200, 188), tr('mg', 450, 40, 31), tr('t4', 640, 25, 9), tr('t8', 1200, 12, 5), tr('spon', 2500, 4, 1)],
+        { featured: true, lineup: [['6:00 PM', 'Doors open'], ['7:00 PM', 'DJ Solace — opening set'], ['7:45 PM', 'Kemi Waves'], ['8:30 PM', 'Nova Reyes — headline set'], ['10:45 PM', 'Curtain call']] }),
+      E('e2', 'c2', 'Blaze Nation Live', 'Chicago', 'Meridian Hall', '2027-03-06', [tr('early', 40, 250, 180, { was: 55 }), tr('ga', 55, 800, 300), tr('vip', 150, 200, 120), tr('mg', 380, 40, 22), tr('t4', 520, 20, 6), tr('t8', 980, 10, 3)], { promoted: true }),
+      E('e3', 'c3', 'After Dark Tour', 'New York', 'Harbor Garden', '2027-03-22', [tr('ga', 70, 800, 690), tr('vip', 200, 200, 160), tr('mg', 500, 40, 38), tr('t4', 700, 20, 14)], { age: '16+' }),
+      E('e4', 'c4', 'Velvet Sessions', 'Atlanta', 'Crown Theatre', '2027-04-10', [tr('early', 65, 150, 90, { was: 80 }), tr('ga', 80, 600, 250), tr('vip', 220, 200, 150), tr('mg', 520, 30, 10), tr('t4', 760, 16, 4)], { time: '7:30 PM', doors: '6:30 PM' }),
+      E('e5', 'c5', 'Unfiltered: Live', 'Houston', 'Lone Star Hall', '2027-04-25', [tr('early', 30, 200, 120, { was: 40 }), tr('ga', 40, 800, 200), tr('vip', 120, 200, 90), tr('mg', 300, 40, 18), tr('t4', 420, 20, 5), tr('t8', 780, 10, 2)], { age: '18+' }),
+      E('e6', 'c6', 'Lumen: Afterglow Festival', 'Las Vegas', 'Skyline Grounds', '2027-05-15', [tr('ga', 90, 1000, 100), tr('vip', 260, 300, 40), tr('mg', 600, 40, 5), tr('t4', 900, 30, 6), tr('t8', 1700, 15, 2), tr('spon', 4000, 5, 0)], { time: '6:00 PM', doors: '4:00 PM', age: '18+', isNew: true }),
+      E('e7', 'c1', 'Nova Acoustic Night', 'Nashville', 'Liberty Dome', '2027-06-01', [tr('ga', 50, 800, 0), tr('vip', 140, 200, 0), tr('mg', 350, 40, 0)], { status: 'draft' }),
+      E('e8', 'c2', 'Blaze Summer Block Party', 'Miami', 'Biscayne Park', '2027-07-12', [tr('early', 35, 300, 90, { was: 45 }), tr('ga', 45, 900, 60), tr('vip', 130, 250, 20), tr('mg', 320, 40, 3), tr('t4', 440, 24, 2)], { isNew: true })
+    ];
+    const clubs = { c1: ['Nova Fan Club', 1], c2: ['Blaze Squad', .9], c3: ['Union Crew', .85], c4: ['Velvet Society', 1.15], c5: ['Valentino Insiders', .8], c6: ['Lumen Pulse', .95] };
+    const TIERS = [
+      ['Bronze', 15, ['Digital fan club pass', 'Monthly fan newsletter', 'Members-only giveaways'], .62],
+      ['Silver', 40, ['Everything in Bronze', '24-hour presale access', 'Priority customer support', 'Exclusive playlists & wallpapers'], .3],
+      ['Gold', 95, ['Everything in Silver', '48-hour early presale', 'Free ticket upgrade draw', 'Meet & greet raffle entry', 'Signed merch drop'], .08]
+    ];
+    const memberships = [];
+    celebs.forEach((c, ci) => TIERS.forEach(([tier, price, perks, share], ti) => memberships.push({
+      id: `m${ci + 1}${ti + 1}`, celebId: c.id, name: `${clubs[c.id][0]} ${tier}`, tier,
+      price: Math.round(price * clubs[c.id][1] / 5) * 5, members: Math.round((900 + ci * 140) * clubs[c.id][1] * share * 1.4), perks
+    })));
+    const G = (id, type, name, desc, provider, mode, fee, details = '') => ({ id, type, name, desc, provider, enabled: true, mode, fee, publicKey: '', details });
+    const gateways = [
+      G('g1', 'card', 'Credit / Debit Card', 'Visa, Mastercard, Amex', 'Stripe', 'test', 2.9),
+      G('g7', 'wallet', 'Apple Pay / Google Pay', 'One-tap wallet payment', 'Stripe', 'test', 2.9),
+      G('g2', 'card', 'Debit Card / ACH', 'Debit cards and ACH bank debit', 'Stripe', 'test', 0.8),
+      G('g3', 'paypal', 'PayPal', 'Pay with your PayPal balance or card', 'PayPal', 'test', 3.4),
+      G('g4', 'crypto', 'Bitcoin (BTC)', 'Pay on-chain; released once confirmed', 'BTCPay Server', 'test', 0, 'bc1q-REPLACE-WITH-YOUR-WALLET-ADDRESS'),
+      G('g5', 'gift', 'Encore Gift Card', 'Redeem an Encore gift card code', 'Internal', 'live', 0),
+      G('g6', 'bank', 'Bank Transfer', 'Manual transfer, confirmed within 24h', 'Manual', 'live', 0, 'Bank: YOUR BANK\nAccount name: YOUR COMPANY\nAccount no: 0000000000')
+    ];
+    const giftcards = [
+      { code: 'ENCORE-DEMO-100', balance: 100, issued: 100, note: 'Demo card' },
+      { code: 'ENCORE-DEMO-500', balance: 500, issued: 500, note: 'Demo card' }
+    ];
+    const orders = [
+      { id: 'ORD-482910', kind: 'ticket', eventId: 'e1', item: 'Neon Hearts World Tour — 2× VIP', qty: 2, amount: 378, method: 'Credit / Debit Card', gwType: 'card', status: 'paid', name: 'Taylor Brooks', email: 'taylor@example.com', date: '2026-11-26', code: 'TKT-8F2K1Q' },
+      { id: 'ORD-482911', kind: 'membership', item: 'Blaze Squad Gold', qty: 1, amount: 90, method: 'Bitcoin (BTC)', gwType: 'crypto', status: 'awaiting_payment', name: 'Jordan Miles', email: 'jordan@example.com', date: '2026-11-27', code: 'MBR-3JD92A' },
+      { id: 'ORD-482912', kind: 'ticket', eventId: 'e3', item: 'After Dark Tour — 4× General Admission', qty: 4, amount: 294, method: 'Encore Gift Card', gwType: 'gift', status: 'paid', name: 'Sam Carter', email: 'sam@example.com', date: '2026-11-28', code: 'TKT-ZZ91PL' }
+    ];
+    const settings = {
+      siteName: 'Encore', tagline: 'Your ticket to legends',
+      heroTitle: 'Your ticket to legends.', heroSub: 'Official tickets, VIP experiences, tables and fan club passes for the biggest names in music and comedy.',
+      announcement: 'Fan club presale for Neon Hearts World Tour is open now',
+      ticker: ['Gift cards are here: the perfect present for any fan', 'Use code ENCORE10 for 10% off your first order'],
+      supportEmail: 'support@example.com', btcRate: 95000, serviceFee: 8,
+      rates: { USD: 1, EUR: .92, GBP: .79, CAD: 1.37 },
+      partners: ['Starlight Arena', 'Meridian Hall', 'Harbor Garden', 'Crown Theatre', 'Lone Star Hall', 'Skyline Grounds'],
+      refundPolicy: 'Full refund if an event is cancelled. If an event is rescheduled, your tickets stay valid or can be refunded on request. Otherwise tickets are non-refundable.'
+    };
+    const coupons = [{ code: 'ENCORE10', pct: 10, active: true, note: 'Welcome offer' }];
+    const news = [
+      { id: 'n1', date: '2026-11-28', title: 'Neon Hearts World Tour: fan club presale is open', body: 'Gold and Silver members can buy now. Public on-sale follows after the presale window closes.' },
+      { id: 'n2', date: '2026-11-25', title: 'New: pay with Bitcoin or an Encore gift card', body: 'Two more ways to pay at checkout. Bitcoin orders are released once the payment is confirmed.' },
+      { id: 'n3', date: '2026-11-20', title: 'Gift cards now available', body: 'Send a night out to a friend with an Encore gift card from $25.' },
+      { id: 'n4', date: '2026-11-15', title: 'Holiday support hours', body: 'Our support team is available by email every day through the festive season.' }
+    ];
+    const users = [
+      { id: 'u1', name: 'Samuel', email: 'admin@encore.com', role: 'Owner', pass: hash('encore-admin') },
+      { id: 'u2', name: 'Support Agent', email: 'support@example.com', role: 'Support', pass: hash('encore-support') }
+    ];
+    return { celebs, events, memberships, gateways, giftcards, orders, settings, coupons, news, users, subscribers: [], fans: [] };
+  }
+
+  function get() {
+    if (mem) return mem;
+    try { const raw = localStorage.getItem(KEY); if (raw) { mem = JSON.parse(raw); return mem; } } catch (e) {}
+    mem = seed(); save(mem); return mem;
+  }
+  function save(d) {
+    mem = d || mem;
+    try { localStorage.setItem(KEY, JSON.stringify(mem)); return true; }
+    catch (e) { if (e && e.name === 'QuotaExceededError') alert('Browser storage is full. Use image files in the img/ folder instead of uploads.'); return false; }
+  }
+  function reset() { mem = seed(); save(mem); }
+
+  window.Auth = Auth;
+  window.Store = { get, save, reset, bg, initials, slug, uid, giftCode, money, moneyUSD, setCur, CUR, cur: () => cur, rate };
+})();
+
+</script><script>
+/* Encore admin — shared shell + helpers. DEMO ONLY: add real server-side auth before going live. */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+try { const t = localStorage.getItem('encore_theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+if (typeof Auth !== 'undefined') Auth.guard();
+const NAV = [['admin-dashboard.html', 'Overview'], ['admin-events.html', 'Events & Tickets'], ['admin-celebrities.html', 'Celebrities'], ['admin-orders.html', 'Orders & Gift Cards'], ['admin-memberships.html', 'Memberships'], ['admin-payments.html', 'Payment Gateways'], ['admin-settings.html', 'Site, Ticker & Users']];
+function shell(active, title, sub) {
+  const s = Store.get().settings;
+  document.body.insertAdjacentHTML('afterbegin', `<aside><div class="logo">${esc(s.siteName)}<i>.</i> <small style="font-family:var(--mono);font-size:11px;color:#8a8275">ADMIN</small></div>
+    ${NAV.map(n => `<a href="${n[0]}" class="${n[0] === active ? 'on' : ''}">${n[1]}</a>`).join('')}<div class="out"><div style="padding:0 14px 10px;font-size:12px;color:#8a8275">${esc((Auth.session() || {}).name || '')} · ${esc((Auth.session() || {}).role || '')}</div><a href="index.html">Back to site</a><a href="#" onclick="Auth.logout();location.href='login.html?admin=1';return false">Sign out</a></div></aside>
+    <main><h1>${title}</h1><p class="sub">${sub}</p><div id="app"></div></main>`);
+}
+const statusTag = s => ({ paid: '<span class="tag ok">Paid</span>', awaiting_payment: '<span class="tag warn">Awaiting payment</span>', refunded: '<span class="tag bad">Refunded</span>', on_sale: '<span class="tag ok">On sale</span>', draft: '<span class="tag">Draft</span>', cancelled: '<span class="tag bad">Cancelled</span>' }[s] || `<span class="tag">${esc(s)}</span>`);
+function table(heads, rows) { return `<div class="scroll"><table class="tbl"><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${heads.length}" style="color:var(--mute)">Nothing here yet.</td></tr>`}</tbody></table></div>`; }
+const val = id => document.getElementById(id).value.trim();
+const usd = v => Store.moneyUSD(v);
+const left = t => t.qty - t.sold;
+
+</script>
+<script>
+shell('admin-orders.html', 'Orders & Gift Cards', 'Confirm bank and Bitcoin payments, refund orders (stock is returned) and manage gift cards.');
+const app = $('#app'); let flt = 'all';
+function draw() {
+  const d = Store.get(), L = d.orders.filter(o => flt === 'all' || o.status === flt || o.kind === flt);
+  app.innerHTML = `<div class="box"><h3>Orders (${L.length})</h3><div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">${['all', 'paid', 'awaiting_payment', 'refunded', 'ticket', 'membership', 'giftcard'].map(f => `<button class="btn sm ${f === flt ? '' : 'ghost'}" onclick="flt='${f}';draw()">${f.replace('_', ' ')}</button>`).join('')}</div>
+  ${table(['Order', 'Customer', 'Item', 'Method', 'Amount', 'Status', 'Date', ''], L.map(o => [`<b>${o.id}</b><br><small style="color:var(--mute)">${esc(o.code)}${o.coupon ? ' · ' + esc(o.coupon) : ''}</small>`, esc(o.name) + '<br><small style="color:var(--mute)">' + esc(o.email) + '</small>', esc(o.item) + (o.giftCode ? `<br><small>Code: <b>${o.giftCode}</b></small>` : ''), esc(o.method), usd(o.amount), statusTag(o.status), o.date,
+    (o.status === 'awaiting_payment' ? `<button class="btn ok sm" onclick="paid('${o.id}')">Mark paid</button> ` : '') + (o.status !== 'refunded' ? `<button class="btn danger sm" onclick="refund('${o.id}')">Refund</button>` : '')]))}</div>
+  <div class="box"><h3>Gift cards (${d.giftcards.length})</h3><div class="form" style="margin-bottom:16px"><label>Amount $<input id="ga" type="number" value="50" min="1"></label><label>Note<input id="gn" placeholder="Promo, giveaway…"></label><button class="btn" onclick="issue()">Issue gift card</button></div>
+  ${table(['Code', 'Balance', 'Issued', 'Note', ''], d.giftcards.map(g => [`<b style="font-family:var(--mono)">${esc(g.code)}</b>`, `<input type="number" step="0.01" style="width:110px" value="${g.balance}" onchange="bal('${g.code}',this.value)">`, usd(g.issued), esc(g.note), `<button class="btn danger sm" onclick="rmGift('${g.code}')">Delete</button>`]))}</div>`;
+}
+function paid(id) {
+  const d = Store.get(), o = d.orders.find(x => x.id === id); o.status = 'paid';
+  if (o.kind === 'giftcard' && !o.giftCode) { const code = Store.giftCode(); d.giftcards.unshift({ code, balance: o.giftAmount, issued: o.giftAmount, note: 'Purchased by ' + o.email }); o.giftCode = code; }
+  Store.save(d); draw();
+}
+function refund(id) {
+  if (!confirm('Refund this order?')) return; const d = Store.get(), o = d.orders.find(x => x.id === id);
+  if (o.kind === 'ticket' && o.eventId && o.tix) { const e = d.events.find(x => x.id === o.eventId); if (e) o.tix.forEach(t => { const tt = e.tiers.find(x => x.name === t.name); if (tt) tt.sold = Math.max(0, tt.sold - t.qty); }); }
+  if (o.kind === 'membership') { const m = d.memberships.find(x => x.name === o.item); if (m) m.members = Math.max(0, m.members - 1); }
+  o.status = 'refunded'; Store.save(d); draw();
+}
+function issue() { const d = Store.get(), a = +val('ga'); if (!(a > 0)) return; d.giftcards.unshift({ code: Store.giftCode(), balance: a, issued: a, note: val('gn') || 'Issued by admin' }); Store.save(d); draw(); }
+function bal(c, v) { const d = Store.get(); d.giftcards.find(g => g.code === c).balance = Math.max(0, +v || 0); Store.save(d); }
+function rmGift(c) { if (!confirm('Delete this gift card?')) return; const d = Store.get(); d.giftcards = d.giftcards.filter(g => g.code !== c); Store.save(d); draw(); }
+draw();
+</script></body></html>
